@@ -10,6 +10,7 @@ resource "cloudflare_spectrum_application" "spectrum_applications" {
   origin_direct      = each.value.origin_direct
   origin_dns         = each.value.origin_dns
   origin_port        = each.value.origin_port
+  origin_worker_id   = each.value.origin_worker_id
   proxy_protocol     = each.value.proxy_protocol
   tls                = each.value.tls
   traffic_type       = each.value.traffic_type

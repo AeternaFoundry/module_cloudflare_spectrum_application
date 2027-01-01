@@ -38,6 +38,10 @@ output "spectrum_applications_origin_port" {
   description = "Map of origin_port values across all spectrum_applications, keyed the same as var.spectrum_applications except keys with no origin_port are omitted"
   value       = { for k, v in cloudflare_spectrum_application.spectrum_applications : k => v.origin_port if v.origin_port != null }
 }
+output "spectrum_applications_origin_worker_id" {
+  description = "Map of origin_worker_id values across all spectrum_applications, keyed the same as var.spectrum_applications except keys with no origin_worker_id are omitted"
+  value       = { for k, v in cloudflare_spectrum_application.spectrum_applications : k => v.origin_worker_id if v.origin_worker_id != null && length(v.origin_worker_id) > 0 }
+}
 output "spectrum_applications_protocol" {
   description = "Map of protocol values across all spectrum_applications, keyed the same as var.spectrum_applications except keys with no protocol are omitted"
   value       = { for k, v in cloudflare_spectrum_application.spectrum_applications : k => v.protocol if v.protocol != null && length(v.protocol) > 0 }

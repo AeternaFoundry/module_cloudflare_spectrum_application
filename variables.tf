@@ -12,6 +12,7 @@ Optional:
     - origin_direct
     - origin_dns
     - origin_port
+    - origin_worker_id
     - proxy_protocol
     - tls
     - traffic_type
@@ -39,6 +40,7 @@ EOT
       type = optional(string)
     }))
     origin_port        = optional(any)
+    origin_worker_id   = optional(string)
     proxy_protocol     = optional(string)
     tls                = optional(string)
     traffic_type       = optional(string)
